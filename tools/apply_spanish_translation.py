@@ -64,11 +64,33 @@ with tempfile.TemporaryDirectory(prefix="firered-es-") as temp:
     )
     english_lines = target_lines[first_english:last_english + 1]
 
+    # Import Spanish map text, but retain any English-only labels required by
+    # Enhanced event scripts. Without these fallbacks, the linker reports
+    # undefined references for newer/custom NPC dialogue.
+    fallback_labels = 0
     for relative in spanish_includes:
         source_file = source / relative
         target_file = ROOT / relative
         target_file.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(source_file, target_file)
+        spanish_text = source_file.read_text(encoding="utf-8")
+        english_relative = relative.replace("text_es.inc", "text.inc")
+        english_file = ROOT / english_relative
+        if english_file.exists():
+            english_text = english_file.read_text(encoding="utf-8")
+            label_re = re.compile(r"(?m)^([A-Za-z_][A-Za-z0-9_]*::)\\s*$")
+            spanish_labels = {m.group(1) for m in label_re.finditer(spanish_text)}
+            english_matches = list(label_re.finditer(english_text))
+            missing_blocks = []
+            for index, match in enumerate(english_matches):
+                label = match.group(1)
+                if label in spanish_labels:
+                    continue
+                block_end = english_matches[index + 1].start() if index + 1 < len(english_matches) else len(english_text)
+                missing_blocks.append(english_text[match.start():block_end].rstrip())
+                fallback_labels += 1
+            if missing_blocks:
+                spanish_text = spanish_text.rstrip() + "\\n\\n" + "\\n\\n".join(missing_blocks) + "\\n"
+        target_file.write_text(spanish_text, encoding="utf-8")
 
     # This branch is built exclusively as the Spanish ROM. Do not rely on
     # assembler language constants here: the upstream build only defines
@@ -155,6 +177,6 @@ endif #SPANISH
         rules = rules.replace(marker, spanish_rules, 1)
         rules_path.write_text(rules, encoding="utf-8")
 
-    print(f"Imported {len(spanish_includes)} Spanish map dialogue files.")
+    print(f"Imported {len(spanish_includes)} Spanish map dialogue files; retained {fallback_labels} missing English-only labels as fallbacks.")
     print(f"Prepared {len(spanish_entries)} Spanish move names; kept {len(enhanced_entries) - len(spanish_entries)} Enhanced-only names in English.")
     print(f"Prepared Spanish names/descriptions for {len(target_items['items']) - unmatched} items; {unmatched} Enhanced-only items fall back to English.")
