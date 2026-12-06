@@ -13,13 +13,16 @@ jobs:
       contents: write
     env:
       GAME_VERSION: FIRERED
-      GAME_LANGUAGE: ENGLISH
+      GAME_LANGUAGE: SPANISH
       GAME_REVISION: 0
       MODERN: 0
       COMPARE: 0
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Apply Spanish (Spain) translation
+        run: python3 tools/apply_spanish_translation.py
 
       - name: Checkout agbcc
         uses: actions/checkout@v4
@@ -80,8 +83,8 @@ jobs:
       - name: Upload FireRed ROM
         uses: actions/upload-artifact@v4
         with:
-          name: pokefirered-gba
-          path: pokefirered_modern.gba
+          name: pokefirered-gba-spanish
+          path: pokefirered_modern_es.gba
           if-no-files-found: error
 
       - name: Move symfiles
