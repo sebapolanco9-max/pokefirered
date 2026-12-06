@@ -3,7 +3,7 @@ name: CI
 on:
   workflow_dispatch:
   push:
-    branches: [ master ]
+    branches: [ master, spanish-translation-test ]
   pull_request:
 
 jobs:
@@ -31,7 +31,7 @@ jobs:
           repository: 'pret/agbcc'
 
       - name: Checkout symbols
-        if: ${{ github.event_name == 'push' }}
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' }}
         uses: actions/checkout@v4
         with:
           path: 'symbols'
