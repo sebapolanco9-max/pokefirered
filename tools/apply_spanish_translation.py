@@ -64,10 +64,19 @@ with tempfile.TemporaryDirectory(prefix="firered-es-") as temp:
     )
     english_lines = target_lines[first_english:last_english + 1]
 
-    # Import Spanish map text, but retain any English-only labels required by
-    # Enhanced event scripts. Without these fallbacks, the linker reports
-    # undefined references for newer/custom NPC dialogue.
+    # Overlay Spanish dialogue onto the Enhanced English files by label.
+    # Keep the original file structure/order and retain English-only Enhanced labels.
     fallback_labels = 0
+    label_re = re.compile(r"(?m)^([A-Za-z_][A-Za-z0-9_]*::)\\s*$")
+
+    def split_label_blocks(text):
+        matches = list(label_re.finditer(text))
+        blocks = {}
+        for index, match in enumerate(matches):
+            block_end = matches[index + 1].start() if index + 1 < len(matches) else len(text)
+            blocks[match.group(1)] = text[match.start():block_end].strip()
+        return matches, blocks
+
     for relative in spanish_includes:
         source_file = source / relative
         target_file = ROOT / relative
@@ -77,20 +86,23 @@ with tempfile.TemporaryDirectory(prefix="firered-es-") as temp:
         english_file = ROOT / english_relative
         if english_file.exists():
             english_text = english_file.read_text(encoding="utf-8")
-            label_re = re.compile(r"(?m)^([A-Za-z_][A-Za-z0-9_]*::)\s*$")
-            spanish_labels = {m.group(1) for m in label_re.finditer(spanish_text)}
-            english_matches = list(label_re.finditer(english_text))
-            missing_blocks = []
-            for index, match in enumerate(english_matches):
+            _, spanish_blocks = split_label_blocks(spanish_text)
+            english_matches, _ = split_label_blocks(english_text)
+            output_blocks = []
+            for match in english_matches:
                 label = match.group(1)
-                if label in spanish_labels:
-                    continue
-                block_end = english_matches[index + 1].start() if index + 1 < len(english_matches) else len(english_text)
-                missing_blocks.append(english_text[match.start():block_end].rstrip())
-                fallback_labels += 1
-            if missing_blocks:
-                spanish_text = spanish_text.rstrip() + "\n\n" + "\n\n".join(missing_blocks) + "\n"
-        target_file.write_text(spanish_text, encoding="utf-8")
+                if label in spanish_blocks:
+                    output_blocks.append(spanish_blocks[label])
+                else:
+                    block_end = next(
+                        (m.start() for m in english_matches if m.start() > match.start()),
+                        len(english_text),
+                    )
+                    output_blocks.append(english_text[match.start():block_end].strip())
+                    fallback_labels += 1
+            target_file.write_text("\\n\\n".join(output_blocks) + "\\n", encoding="utf-8")
+        else:
+            target_file.write_text(spanish_text, encoding="utf-8")
 
     # This branch is built exclusively as the Spanish ROM. Do not rely on
     # assembler language constants here: the upstream build only defines
