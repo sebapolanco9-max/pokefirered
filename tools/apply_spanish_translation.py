@@ -89,7 +89,7 @@ with tempfile.TemporaryDirectory(prefix="firered-es-") as temp:
                 missing_blocks.append(english_text[match.start():block_end].rstrip())
                 fallback_labels += 1
             if missing_blocks:
-                spanish_text = spanish_text.rstrip() + "\\n\\n" + "\\n\\n".join(missing_blocks) + "\\n"
+                spanish_text = spanish_text.rstrip() + "\n\n" + "\n\n".join(missing_blocks) + "\n"
         target_file.write_text(spanish_text, encoding="utf-8")
 
     # This branch is built exclusively as the Spanish ROM. Do not rely on
