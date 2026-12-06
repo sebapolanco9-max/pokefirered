@@ -76,6 +76,13 @@ jobs:
         run: |
           make -j${nproc} all
 
+      - name: Upload FireRed ROM
+        uses: actions/upload-artifact@v4
+        with:
+          name: pokefirered-gba
+          path: pokefirered_modern.gba
+          if-no-files-found: error
+
       - name: Move symfiles
         if: ${{ github.event_name == 'push' }}
         id: move_symfiles
