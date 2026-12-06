@@ -123,7 +123,7 @@ with tempfile.TemporaryDirectory(prefix="firered-es-") as temp:
         else:
             item["spanish"] = translated.get("spanish", item["english"])
             item["description_spanish"] = translated.get("description_spanish", item["description_english"])
-    target_items_path.write_text(json.dumps(target_items, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    target_items_path.write_text(json.dumps(target_items, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     shutil.copy2(source / "src/data/items_es.json.txt", ROOT / "src/data/items_es.json.txt")
 
     # Select the generated Spanish item table when compiling this language.
@@ -134,7 +134,7 @@ with tempfile.TemporaryDirectory(prefix="firered-es-") as temp:
         raise RuntimeError("Could not find the standard item table include in src/item.c")
     item_code = item_code.replace(
         item_include,
-        '#ifdef SPANISH\\n#include "data/items_es.h"\\n#else\\n#include "data/items.h"\\n#endif',
+        '#ifdef SPANISH\n#include "data/items_es.h"\n#else\n#include "data/items.h"\n#endif',
         1,
     )
     item_source.write_text(item_code, encoding="utf-8")
