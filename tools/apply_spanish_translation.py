@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Apply the Spanish (Spain) map dialogue and move names from Acimut's pret_europe branch."""
 from pathlib import Path
+import json
 import re
 import shutil
 import subprocess
@@ -107,5 +108,55 @@ with tempfile.TemporaryDirectory(prefix="firered-es-") as temp:
         encoding="utf-8",
     )
 
+    # Import Spanish item names and descriptions while retaining any Enhanced-only items.
+    source_items = json.loads((source / "src/data/items.json").read_text(encoding="utf-8"))
+    target_items_path = ROOT / "src/data/items.json"
+    target_items = json.loads(target_items_path.read_text(encoding="utf-8"))
+    source_by_id = {item["itemId"]: item for item in source_items["items"]}
+    unmatched = 0
+    for item in target_items["items"]:
+        translated = source_by_id.get(item["itemId"])
+        if translated is None:
+            unmatched += 1
+            item["spanish"] = item["english"]
+            item["description_spanish"] = item["description_english"]
+        else:
+            item["spanish"] = translated.get("spanish", item["english"])
+            item["description_spanish"] = translated.get("description_spanish", item["description_english"])
+    target_items_path.write_text(json.dumps(target_items, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    shutil.copy2(source / "src/data/items_es.json.txt", ROOT / "src/data/items_es.json.txt")
+
+    # Select the generated Spanish item table when compiling this language.
+    item_source = ROOT / "src/item.c"
+    item_code = item_source.read_text(encoding="utf-8")
+    item_include = '#include "data/items.h"'
+    if item_include not in item_code:
+        raise RuntimeError("Could not find the standard item table include in src/item.c")
+    item_code = item_code.replace(
+        item_include,
+        '#ifdef SPANISH\\n#include "data/items_es.h"\\n#else\\n#include "data/items.h"\\n#endif',
+        1,
+    )
+    item_source.write_text(item_code, encoding="utf-8")
+
+    # Register the generated localized table with Make.
+    rules_path = ROOT / "json_data_rules.mk"
+    rules = rules_path.read_text(encoding="utf-8")
+    marker = "$(C_BUILDDIR)/item.o: c_dep += $(DATA_SRC_SUBDIR)/items.h"
+    spanish_rules = marker + """
+ifeq ($(GAME_LANGUAGE),SPANISH)
+AUTO_GEN_TARGETS += $(DATA_SRC_SUBDIR)/items_es.h
+$(DATA_SRC_SUBDIR)/items_es.h: $(DATA_SRC_SUBDIR)/items.json $(DATA_SRC_SUBDIR)/items_es.json.txt
+\t$(JSONPROC) $^ $@
+$(C_BUILDDIR)/item.o: c_dep += $(DATA_SRC_SUBDIR)/items_es.h
+endif #SPANISH
+"""
+    if "items_es.json.txt" not in rules:
+        if marker not in rules:
+            raise RuntimeError("Could not find item generation rules in json_data_rules.mk")
+        rules = rules.replace(marker, spanish_rules, 1)
+        rules_path.write_text(rules, encoding="utf-8")
+
     print(f"Imported {len(spanish_includes)} Spanish map dialogue files.")
     print(f"Prepared {len(spanish_entries)} Spanish move names; kept {len(enhanced_entries) - len(spanish_entries)} Enhanced-only names in English.")
+    print(f"Prepared Spanish names/descriptions for {len(target_items['items']) - unmatched} items; {unmatched} Enhanced-only items fall back to English.")
