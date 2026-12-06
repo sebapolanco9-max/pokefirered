@@ -77,7 +77,7 @@ with tempfile.TemporaryDirectory(prefix="firered-es-") as temp:
         english_file = ROOT / english_relative
         if english_file.exists():
             english_text = english_file.read_text(encoding="utf-8")
-            label_re = re.compile(r"(?m)^([A-Za-z_][A-Za-z0-9_]*::)\\s*$")
+            label_re = re.compile(r"(?m)^([A-Za-z_][A-Za-z0-9_]*::)\s*$")
             spanish_labels = {m.group(1) for m in label_re.finditer(spanish_text)}
             english_matches = list(label_re.finditer(english_text))
             missing_blocks = []
