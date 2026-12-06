@@ -70,13 +70,11 @@ with tempfile.TemporaryDirectory(prefix="firered-es-") as temp:
         target_file.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(source_file, target_file)
 
-    replacement = [
-        ".if GAME_LANGUAGE == LANGUAGE_SPANISH",
-        *spanish_lines,
-        ".else @LANGUAGE_ENGLISH",
-        *english_lines,
-        ".endif",
-    ]
+    # This branch is built exclusively as the Spanish ROM. Do not rely on
+    # assembler language constants here: the upstream build only defines
+    # SPANISH for C/ASM flags, not GAME_LANGUAGE or LANGUAGE_SPANISH.
+    # Including the Spanish map text directly guarantees it is compiled.
+    replacement = spanish_lines
     target_events_path.write_text(
         "\n".join(target_lines[:first_english] + replacement + target_lines[last_english + 1:]) + "\n",
         encoding="utf-8",
