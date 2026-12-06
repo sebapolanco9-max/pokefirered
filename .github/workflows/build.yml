@@ -3,7 +3,7 @@ name: CI
 on:
   workflow_dispatch:
   push:
-    branches: [ master, spanish-translation-test ]
+    branches: [ master ]
   pull_request:
 
 jobs:
@@ -88,14 +88,14 @@ jobs:
           if-no-files-found: error
 
       - name: Move symfiles
-        if: ${{ github.event_name == 'push' }}
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' }}
         id: move_symfiles
         run: |
           cp *.sym symbols/
           echo "SYMBOLS_COMMIT_MSG=$( git log --format=%s ${GITHUB_SHA} )" >> $GITHUB_ENV
 
       - name: Update symfiles
-        if: ${{ github.event_name == 'push' }}
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' }}
         uses: EndBug/add-and-commit@v9
         env:
           SYMBOLS_COMMIT_MSG: ${{ steps.move_symfiles.outputs.SYMBOLS_COMMIT_MSG }}
