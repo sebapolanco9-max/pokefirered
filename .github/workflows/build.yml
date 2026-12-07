@@ -1,4 +1,5 @@
 name: CI
+# Rebuild Spanish translation after correcting the dialogue dictionary.
 
 on:
   workflow_dispatch:
