@@ -47,11 +47,13 @@ jobs:
         working-directory: ./agbcc
 
       - name: Compare FireRed
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' }}
         continue-on-error: true
         run: |
           make -j${nproc} all syms
 
       - name: Compare FireRed rev1
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' }}
         continue-on-error: true
         env:
           GAME_REVISION: 1
@@ -59,6 +61,7 @@ jobs:
           make -j${nproc} all syms
 
       - name: Compare LeafGreen
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' }}
         continue-on-error: true
         env:
           GAME_VERSION: LEAFGREEN
@@ -66,6 +69,7 @@ jobs:
           make -j${nproc} all syms
 
       - name: Compare LeafGreen rev1
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' }}
         continue-on-error: true
         env:
           GAME_VERSION: LEAFGREEN
