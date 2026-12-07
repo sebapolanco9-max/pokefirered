@@ -111,3 +111,4 @@ jobs:
           message: ${{ env.SYMBOLS_COMMIT_MSG }}
 # Rebuild after including all Spanish map scripts and trainer battle text.
 # Retry build after fixing escaped battle message replacement.
+# Retry build with supported trainer battle message terminator.
