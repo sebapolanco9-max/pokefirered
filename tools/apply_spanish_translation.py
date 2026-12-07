@@ -67,6 +67,7 @@ with tempfile.TemporaryDirectory(prefix="firered-es-") as temp:
     # Overlay Spanish dialogue onto the Enhanced English files by label.
     # Keep the original file structure/order and retain English-only Enhanced labels.
     fallback_labels = 0
+    fallback_label_names = []
     label_re = re.compile(r"(?m)^([A-Za-z_][A-Za-z0-9_]*::)\s*$")
 
     def split_label_blocks(text):
@@ -100,6 +101,7 @@ with tempfile.TemporaryDirectory(prefix="firered-es-") as temp:
                     )
                     output_blocks.append(english_text[match.start():block_end].strip())
                     fallback_labels += 1
+                    fallback_label_names.append(f"{relative}:{label}")
             target_file.write_text("\n\n".join(output_blocks) + "\n", encoding="utf-8")
         else:
             target_file.write_text(spanish_text, encoding="utf-8")
@@ -190,5 +192,7 @@ endif #SPANISH
         rules_path.write_text(rules, encoding="utf-8")
 
     print(f"Imported {len(spanish_includes)} Spanish map dialogue files; retained {fallback_labels} missing English-only labels as fallbacks.")
+    for fallback_label in fallback_label_names:
+        print(f"UNTRANSLATED_MAP_LABEL {fallback_label}")
     print(f"Prepared {len(spanish_entries)} Spanish move names; kept {len(enhanced_entries) - len(spanish_entries)} Enhanced-only names in English.")
     print(f"Prepared Spanish names/descriptions for {len(target_items['items']) - unmatched} items; {unmatched} Enhanced-only items fall back to English.")
