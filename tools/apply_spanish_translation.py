@@ -375,7 +375,7 @@ endif #SPANISH
     battle_message = battle_message_path.read_text(encoding="utf-8")
     battle_message = re.sub(
         r'static const u8 sText_Trainer1WantsToBattle\[\] = _\(".*?"\);',
-        lambda match: 'static const u8 sText_Trainer1WantsToBattle[] = _("¡{B_TRAINER1_CLASS} {B_TRAINER1_NAME} quiere combatir!\\\\p");',
+        lambda match: 'static const u8 sText_Trainer1WantsToBattle[] = _("¡{B_TRAINER1_CLASS} {B_TRAINER1_NAME} quiere combatir!");',
         battle_message,
         count=1,
     )
