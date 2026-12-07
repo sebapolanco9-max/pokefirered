@@ -67,7 +67,7 @@ with tempfile.TemporaryDirectory(prefix="firered-es-") as temp:
     # Overlay Spanish dialogue onto the Enhanced English files by label.
     # Keep the original file structure/order and retain English-only Enhanced labels.
     fallback_labels = 0
-    label_re = re.compile(r"(?m)^([A-Za-z_][A-Za-z0-9_]*::)\\s*$")
+    label_re = re.compile(r"(?m)^([A-Za-z_][A-Za-z0-9_]*::)\s*$")
 
     def split_label_blocks(text):
         matches = list(label_re.finditer(text))
@@ -100,7 +100,7 @@ with tempfile.TemporaryDirectory(prefix="firered-es-") as temp:
                     )
                     output_blocks.append(english_text[match.start():block_end].strip())
                     fallback_labels += 1
-            target_file.write_text("\\n\\n".join(output_blocks) + "\\n", encoding="utf-8")
+            target_file.write_text("\n\n".join(output_blocks) + "\n", encoding="utf-8")
         else:
             target_file.write_text(spanish_text, encoding="utf-8")
 
