@@ -158,7 +158,7 @@ with tempfile.TemporaryDirectory(prefix="firered-es-") as temp:
             if label + "::" in translated:
                 translated = re.sub(
                     rf"(?ms)^{re.escape(label)}::\n.*?(?=^[A-Za-z_][A-Za-z0-9_]*::\s*$|\Z)",
-                    lambda _: label + "::\\n" + body + "\\n\\n",
+                    lambda _: label + "::\n" + body + "\n\n",
                     translated,
                 )
         target_file.write_text(translated, encoding="utf-8")
