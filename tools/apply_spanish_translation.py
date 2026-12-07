@@ -123,7 +123,7 @@ with tempfile.TemporaryDirectory(prefix="firered-es-") as temp:
         "PewterCity_Text_ReceivedExpShareFromAide": '    .string "¡Has recibido el REPARTIR EXP. del AYUDANTE!$"',
         "PewterCity_Text_ExplainExpShare": '    .string "El REPARTIR EXP. permite que todos tus POKéMON\\n"\n    .string "ganen experiencia en los combates, aunque\\n"\n    .string "no participen en ellos. ¡Dáselo a un POKéMON\\n"\n    .string "para que todo tu equipo se fortalezca!$"',
         "PewterCity_Text_ExpShareLetterFromMom": '    .string "Aquí tienes un objeto que te será útil\\n"\n    .string "durante tu viaje. ¡Estoy muy orgullosa de ti!\\p"\n    .string "- MAMÁ$"',
-        "PalletTown_ProfessorOaksLab_Text_OakMewHint": '    .string "OAK: ¡{PLAYER}, espera un momento!\\p"\n    .string "Ahora que has capturado tantos\\n"\n    .string "POKéMON, hay algo que debería\\l"\n    .string "contarte.\\p"\n    .string "Hace años, durante una expedición\\n"\n    .string "en GUYANA, en Sudamérica…\\p"\n    .string "Oí hablar de un POKéMON legendario,\\n"\n    .string "del que se decía que era el antepasado\\l"\n    .string "de todas las demás especies.\\p"\n    .string "Lo llamaban MEW.\\p"\n    .string "Pasé años siguiendo aquel rumor,\\n"\n    .string "pero nunca encontré pruebas…\\p"\n    .string "Aun así, siempre he sospechado que,\\n"\n    .string "si MEW existe en algún lugar…\\l"\n    .string "debe de estar en un sitio lleno de energía natural.\\p"\n    .string "¡Un lugar como la CUEVA CELeste!\\p"\n    .string "La energía psíquica de esa cueva\\n"\n    .string "no se parece a ninguna otra de\\l"\n    .string "KANTO.\\p"\n    .string "Si eres lo bastante valiente para\\n"\n    .string "llegar hasta su cámara más profunda…\\p"\n    .string "¡Puede que te encuentres cara a cara\\n"\n    .string "con el mismísimo MEW!$"',
+        "PalletTown_ProfessorOaksLab_Text_OakMewHint": '    .string "OAK: ¡{PLAYER}, espera un momento!\\p"\n    .string "Ahora que has capturado tantos\\n"\n    .string "POKéMON, hay algo que debería\\l"\n    .string "contarte.\\p"\n    .string "Hace años, durante una expedición\\n"\n    .string "en GUYANA, en Sudamérica…\\p"\n    .string "Oí hablar de un POKéMON legendario,\\n"\n    .string "del que se decía que era el antepasado\\l"\n    .string "de todas las demás especies.\\p"\n    .string "Lo llamaban MEW.\\p"\n    .string "Pasé años siguiendo aquel rumor,\\n"\n    .string "pero nunca encontré pruebas…\\p"\n    .string "Aun así, siempre he sospechado que,\\n"\n    .string "si MEW existe en algún lugar…\\l"\n    .string "debe de estar en un sitio lleno de energía natural.\\p"\n    .string "¡Un lugar como la CUEVA CELESTE!\\p"\n    .string "La energía psíquica de esa cueva\\n"\n    .string "no se parece a ninguna otra de\\l"\n    .string "KANTO.\\p"\n    .string "Si eres lo bastante valiente para\\n"\n    .string "llegar hasta su cámara más profunda…\\p"\n    .string "¡Puede que te encuentres cara a cara\\n"\n    .string "con el mismísimo MEW!$"',
         "ViridianCity_Mart_Text_ImFishingGuruDoYouLikeToFish": '    .string "¡Soy el MAESTRO PESCADOR!\\p"\n    .string "¡Me encanta pescar!\\n"\n    .string "No podría vivir sin la pesca.\\p"\n    .string "Dime, ¿te gusta pescar?$"',
         "ViridianCity_Mart_Text_TakeThisAndFish": '    .string "¡Estupendo! Tienes buen estilo.\\n"\n    .string "Creo que nos llevaremos bien.\\p"\n    .string "¡Toma esto y sal a pescar, joven amigo!$"',
         "ViridianCity_Mart_Text_ReceivedOldRodFromFishingGuru": '    .string "¡{PLAYER} ha recibido una CAÑA VIEJA\\n"\n    .string "del MAESTRO PESCADOR!$"',
@@ -138,7 +138,122 @@ with tempfile.TemporaryDirectory(prefix="firered-es-") as temp:
         "ViridianCity_PokemonCenter_1F_Text_OhThatsSoDisappointing": '    .string "Oh…\\n"\n    .string "Qué decepción…$"',
         "ViridianCity_PokemonCenter_1F_Text_HowAreTheFishBiting": '    .string "¡Hola, {PLAYER}!\\p"\n    .string "Ha sido un placer compartir aquí\\n"\n    .string "algunos consejos de pesca.\\p"\n    .string "¿Qué tal se te da la pesca?$"',
         "ViridianCity_PokemonCenter_1F_Text_NoRoomForNiceGift": '    .string "¡Vaya!\\p"\n    .string "Tenía un regalo para ti, pero\\n"\n    .string "no tienes sitio para llevarlo.$"',
-        "VermilionCity_House1_Text_LikeYourStyleTakeThis": '    .string "¡Estupendo! Tienes buen estilo.\\n"\n    .string "Creo que nos llevaremos bien.\\p"\n    .string "¡Toma esto y sal a pescar, joven amigo!$"',
+        "VermilionCity_House1_Text_DoYouLikeToFish": '    .string "¡Soy el hermano del MAESTRO PESCADOR!\\p"\n    .string "Me encanta pescar. ¡No podría vivir sin la pesca!\\p"\n    .string "Dime, ¿te gusta pescar? '    .string "¡Estupendo! Tienes buen estilo.\\n"\n    .string "Creo que nos llevaremos bien.\\p"\n    .string "¡Toma esto y sal a pescar, joven amigo!$"',
+        "VermilionCity_House1_Text_ReceivedGoodRod": '    .string "¡{PLAYER} ha recibido una SUPERCAÑA\\n"\n    .string "del hermano del MAESTRO PESCADOR!$"',
+        "VermilionCity_House1_Text_GoodRodCanCatchBetterMons": '    .string "¡La pesca es una forma de vida!\\n"\n    .string "Es como la más bella de las poesías.\\p"\n    .string "Con una CAÑA VIEJA solo puedes pescar\\n"\n    .string "MAGIKARP, ¿verdad?\\p"\n    .string "Pero con una SUPERCAÑA puedes\\n"\n    .string "pescar POKéMON mucho mejores.$"',
+        "VermilionCity_House1_Text_OhThatsDisappointing": '    .string "Oh…\\n"\n    .string "Qué decepción…$"',
+        "VermilionCity_House1_Text_HowAreTheFishBiting": '    .string "¡Hola, {PLAYER}!\\p"\n    .string "¿Qué tal se te da la pesca?$"',
+        "VermilionCity_House1_Text_YouHaveNoRoomForGift": '    .string "¡Vaya!\\p"\n    .string "Tenía un regalo para ti, pero\\n"\n    .string "no tienes sitio para llevarlo.$"',
+        "VermilionCity_House1_Text_RumorAboutBrothers": '    .string "He oído que el propio MAESTRO\\n"\n    .string "se ha instalado en el CENTRO POKéMON\\l"\n    .string "de CIUDAD VERDE.\\p"\n    .string "Mi hermano pequeño mide MAGIKARP\\n"\n    .string "en algún lugar de la RUTA 12.$"',
+        "FuchsiaCity_House2_Text_BrotherRelocated": '    .string "Mi hermano mayor, el pescador,\\n"\n    .string "se marchó hace un rato.\\p"\n    .string "Dicen que ha vuelto a abrir su puesto\\n"\n    .string "en CIUDAD CARMIN, donde comparte\\l"\n    .string "una caña mejor.\\p"\n    .string "El auténtico MAESTRO recibe a los\\n"\n    .string "nuevos ENTRENADORES en el CENTRO\\l"\n    .string "POKéMON de CIUDAD VERDE.\\p"\n    .string "¿Y el más pequeño? ¡Sigue obsesionado\\n"\n    .string "con medir MAGIKARP en la RUTA 12!$"',
+        "Route15_WestEntrance_2F_Text_ExplainAmuletCoin": '    .string "La MONEDA AMULETO es un objeto que\\n"\n    .string "puede llevar un POKéMON. Si participa\\n"\n    .string "en el combate, ¡ganarás el doble\\n"\n    .string "de dinero al vencer!$"',
+        "Route15_WestEntrance_2F_Text_ExplainExpShare": '    .string "El REPARTIR EXP. es un objeto que\\n"\n    .string "puede llevar un POKéMON.\\p"\n    .string "El POKéMON recibirá parte de los\\n"\n    .string "Puntos de EXP. sin tener que\\l"\n    .string "participar en el combate.$"',
+    }
+    for relative in spanish_includes:
+        target_file = ROOT / relative
+        if not target_file.exists():
+            continue
+        translated = target_file.read_text(encoding="utf-8")
+        for label, body in manual_map_texts.items():
+            if label + "::" in translated:
+                translated = re.sub(
+                    rf"(?ms)^{re.escape(label)}::\n.*?(?=^[A-Za-z_][A-Za-z0-9_]*::\s*$|\Z)",
+                    lambda _: label + "::\n" + body + "\n\n",
+                    translated,
+                )
+        target_file.write_text(translated, encoding="utf-8")
+
+    # This branch is built exclusively as the Spanish ROM. Do not rely on
+    # assembler language constants here: the upstream build only defines
+    # SPANISH for C/ASM flags, not GAME_LANGUAGE or LANGUAGE_SPANISH.
+    # Including the Spanish map text directly guarantees it is compiled.
+    replacement = spanish_lines
+    target_events_path.write_text(
+        "\n".join(target_lines[:first_english] + replacement + target_lines[last_english + 1:]) + "\n",
+        encoding="utf-8",
+    )
+
+    # Merge Spanish move labels with any extra Enhanced-only move labels.
+    source_moves = (source / "src/data/text/move_names.h").read_text(encoding="utf-8")
+    source_move_lines = source_moves.splitlines()
+    spanish_move_start, italian_move_start = section(
+        source_move_lines,
+        "#if GAME_LANGUAGE == LANGUAGE_SPANISH",
+        "#elif GAME_LANGUAGE == LANGUAGE_ITALIAN",
+    )
+    spanish_move_block = "\n".join(source_move_lines[spanish_move_start + 1:italian_move_start])
+    target_moves_path = ROOT / "src/data/text/move_names.h"
+    target_moves = target_moves_path.read_text(encoding="utf-8")
+    spanish_entries = extract_entries(spanish_move_block)
+    enhanced_entries = extract_entries(target_moves)
+    merged_entries = dict(spanish_entries)
+    for move, entry in enhanced_entries.items():
+        merged_entries.setdefault(move, entry)
+
+    declaration = next(
+        line for line in source_move_lines[spanish_move_start + 1:italian_move_start]
+        if "gMoveNames" in line and "=" in line
+    )
+    target_moves_path.write_text(
+        declaration + "\n" + "\n".join(merged_entries.values()) + "\n};\n",
+        encoding="utf-8",
+    )
+
+    # Import Spanish item names and descriptions while retaining any Enhanced-only items.
+    source_items = json.loads((source / "src/data/items.json").read_text(encoding="utf-8"))
+    target_items_path = ROOT / "src/data/items.json"
+    target_items = json.loads(target_items_path.read_text(encoding="utf-8"))
+    source_by_id = {item["itemId"]: item for item in source_items["items"]}
+    unmatched = 0
+    for item in target_items["items"]:
+        translated = source_by_id.get(item["itemId"])
+        if translated is None:
+            unmatched += 1
+            item["spanish"] = item["english"]
+            item["description_spanish"] = item["description_english"]
+        else:
+            item["spanish"] = translated.get("spanish", item["english"])
+            item["description_spanish"] = translated.get("description_spanish", item["description_english"])
+    target_items_path.write_text(json.dumps(target_items, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    shutil.copy2(source / "src/data/items_es.json.txt", ROOT / "src/data/items_es.json.txt")
+
+    # Select the generated Spanish item table when compiling this language.
+    item_source = ROOT / "src/item.c"
+    item_code = item_source.read_text(encoding="utf-8")
+    item_include = '#include "data/items.h"'
+    if item_include not in item_code:
+        raise RuntimeError("Could not find the standard item table include in src/item.c")
+    item_code = item_code.replace(
+        item_include,
+        '#ifdef SPANISH\n#include "data/items_es.h"\n#else\n#include "data/items.h"\n#endif',
+        1,
+    )
+    item_source.write_text(item_code, encoding="utf-8")
+
+    # Register the generated localized table with Make.
+    rules_path = ROOT / "json_data_rules.mk"
+    rules = rules_path.read_text(encoding="utf-8")
+    marker = "$(C_BUILDDIR)/item.o: c_dep += $(DATA_SRC_SUBDIR)/items.h"
+    spanish_rules = marker + """
+ifeq ($(GAME_LANGUAGE),SPANISH)
+AUTO_GEN_TARGETS += $(DATA_SRC_SUBDIR)/items_es.h
+$(DATA_SRC_SUBDIR)/items_es.h: $(DATA_SRC_SUBDIR)/items.json $(DATA_SRC_SUBDIR)/items_es.json.txt
+\t$(JSONPROC) $^ $@
+$(C_BUILDDIR)/item.o: c_dep += $(DATA_SRC_SUBDIR)/items_es.h
+endif #SPANISH
+"""
+    if "items_es.json.txt" not in rules:
+        if marker not in rules:
+            raise RuntimeError("Could not find item generation rules in json_data_rules.mk")
+        rules = rules.replace(marker, spanish_rules, 1)
+        rules_path.write_text(rules, encoding="utf-8")
+
+    print(f"Imported {len(spanish_includes)} Spanish map dialogue files; retained {fallback_labels} missing English-only labels as fallbacks.")
+    for fallback_label in fallback_label_names:
+        print(f"UNTRANSLATED_MAP_LABEL {fallback_label}")
+    print(f"Prepared {len(spanish_entries)} Spanish move names; kept {len(enhanced_entries) - len(spanish_entries)} Enhanced-only names in English.")
+    print(f"Prepared Spanish names/descriptions for {len(target_items['items']) - unmatched} items; {unmatched} Enhanced-only items fall back to English.")
+ ,\n        "VermilionCity_House1_Text_LikeYourStyleTakeThis": '    .string "¡Estupendo! Tienes buen estilo.\\n"\n    .string "Creo que nos llevaremos bien.\\p"\n    .string "¡Toma esto y sal a pescar, joven amigo!$"',
         "VermilionCity_House1_Text_ReceivedGoodRod": '    .string "¡{PLAYER} ha recibido una SUPERCAÑA\\n"\n    .string "del hermano del MAESTRO PESCADOR!$"',
         "VermilionCity_House1_Text_GoodRodCanCatchBetterMons": '    .string "¡La pesca es una forma de vida!\\n"\n    .string "Es como la más bella de las poesías.\\p"\n    .string "Con una CAÑA VIEJA solo puedes pescar\\n"\n    .string "MAGIKARP, ¿verdad?\\p"\n    .string "Pero con una SUPERCAÑA puedes\\n"\n    .string "pescar POKéMON mucho mejores.$"',
         "VermilionCity_House1_Text_OhThatsDisappointing": '    .string "Oh…\\n"\n    .string "Qué decepción…$"',
