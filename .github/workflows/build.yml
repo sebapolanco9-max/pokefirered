@@ -109,3 +109,4 @@ jobs:
           cwd: "./symbols"
           add: "*.sym"
           message: ${{ env.SYMBOLS_COMMIT_MSG }}
+# Rebuild after including all Spanish map scripts and trainer battle text.
