@@ -253,16 +253,6 @@ endif #SPANISH
         print(f"UNTRANSLATED_MAP_LABEL {fallback_label}")
     print(f"Prepared {len(spanish_entries)} Spanish move names; kept {len(enhanced_entries) - len(spanish_entries)} Enhanced-only names in English.")
     print(f"Prepared Spanish names/descriptions for {len(target_items['items']) - unmatched} items; {unmatched} Enhanced-only items fall back to English.")
-        "VermilionCity_House1_Text_ReceivedGoodRod": '    .string "¡{PLAYER} ha recibido una SUPERCAÑA\\n"\n    .string "del hermano del MAESTRO PESCADOR!$"',
-        "VermilionCity_House1_Text_GoodRodCanCatchBetterMons": '    .string "¡La pesca es una forma de vida!\\n"\n    .string "Es como la más bella de las poesías.\\p"\n    .string "Con una CAÑA VIEJA solo puedes pescar\\n"\n    .string "MAGIKARP, ¿verdad?\\p"\n    .string "Pero con una SUPERCAÑA puedes\\n"\n    .string "pescar POKéMON mucho mejores.$"',
-        "VermilionCity_House1_Text_OhThatsDisappointing": '    .string "Oh…\\n"\n    .string "Qué decepción…$"',
-        "VermilionCity_House1_Text_HowAreTheFishBiting": '    .string "¡Hola, {PLAYER}!\\p"\n    .string "¿Qué tal se te da la pesca?$"',
-        "VermilionCity_House1_Text_YouHaveNoRoomForGift": '    .string "¡Vaya!\\p"\n    .string "Tenía un regalo para ti, pero\\n"\n    .string "no tienes sitio para llevarlo.$"',
-        "VermilionCity_House1_Text_RumorAboutBrothers": '    .string "He oído que el propio MAESTRO\\n"\n    .string "se ha instalado en el CENTRO POKéMON\\l"\n    .string "de CIUDAD VERDE.\\p"\n    .string "Mi hermano pequeño mide MAGIKARP\\n"\n    .string "en algún lugar de la RUTA 12.$"',
-        "FuchsiaCity_House2_Text_BrotherRelocated": '    .string "Mi hermano mayor, el pescador,\\n"\n    .string "se marchó hace un rato.\\p"\n    .string "Dicen que ha vuelto a abrir su puesto\\n"\n    .string "en CIUDAD CARMIN, donde comparte\\l"\n    .string "una caña mejor.\\p"\n    .string "El auténtico MAESTRO recibe a los\\n"\n    .string "nuevos ENTRENADORES en el CENTRO\\l"\n    .string "POKéMON de CIUDAD VERDE.\\p"\n    .string "¿Y el más pequeño? ¡Sigue obsesionado\\n"\n    .string "con medir MAGIKARP en la RUTA 12!$"',
-        "Route15_WestEntrance_2F_Text_ExplainAmuletCoin": '    .string "La MONEDA AMULETO es un objeto que\\n"\n    .string "puede llevar un POKéMON. Si participa\\n"\n    .string "en el combate, ¡ganarás el doble\\n"\n    .string "de dinero al vencer!$"',
-        "Route15_WestEntrance_2F_Text_ExplainExpShare": '    .string "El REPARTIR EXP. es un objeto que\\n"\n    .string "puede llevar un POKéMON.\\p"\n    .string "El POKéMON recibirá parte de los\\n"\n    .string "Puntos de EXP. sin tener que\\l"\n    .string "participar en el combate.$"',
-    }
     for relative in spanish_includes:
         target_file = ROOT / relative
         if not target_file.exists():
