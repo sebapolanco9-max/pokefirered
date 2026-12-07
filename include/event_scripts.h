@@ -7,42 +7,6 @@
 
 #include "global.h"
 
-// Follower Pokemon interaction scripts (data/scripts/follower.inc)
-extern const u8 EventScript_Follower[];
-extern const u8 EventScript_FollowerEnd[];
-extern const u8 EventScript_FollowerGeneric[];
-extern const u8 EventScript_FollowerLovesYou[];
-
-extern const u8 EventScript_FollowerIsShivering[];
-extern const u8 EventScript_FollowerNostalgia[];
-extern const u8 EventScript_FollowerHopping[];
-extern const u8 EventScript_FollowerJumpOnPlayer[];
-extern const u8 EventScript_FollowerCuddling[];
-extern const u8 EventScript_FollowerShiverCuddling[];
-extern const u8 EventScript_FollowerGetCloser[];
-extern const u8 EventScript_FollowerPokingPlayer[];
-extern const u8 EventScript_FollowerLookAround[];
-extern const u8 EventScript_FollowerLookAway[];
-extern const u8 EventScript_FollowerLookAwayBark[];
-extern const u8 EventScript_FollowerLookAwayPoke[];
-extern const u8 EventScript_FollowerPokeGround[];
-extern const u8 EventScript_FollowerStartled[];
-extern const u8 EventScript_FollowerFastHopping[];
-extern const u8 EventScript_FollowerDizzy[];
-extern const u8 EventScript_FollowerLookAroundScared[];
-extern const u8 EventScript_FollowerDance[];
-extern const u8 EventScript_FollowerFaceUp[];
-extern const u8 EventScript_FollowerFaceResult[];
-extern const u8 EnterPokeballMovement[];
-
-extern const u8 gText_FollowerLostInThought[];
-extern const u8 gText_FollowerDefault[];
-extern const u8 gText_WantsToFly[];
-
-// Movements between these two labels won't hide the follower (data/scripts/movement.inc)
-extern const u8 Common_Movement_FollowerSafeStart[];
-extern const u8 Common_Movement_FollowerSafeEnd[];
-
 extern const u8 gTVBravoTrainerText00[];
 extern const u8 gTVBravoTrainerText01[];
 extern const u8 gTVBravoTrainerText02[];
@@ -765,7 +729,17 @@ extern const u8 gNameChoice_Norie[];
 extern const u8 gNameChoice_Sai[];
 extern const u8 gNameChoice_Momo[];
 extern const u8 gNameChoice_Suzi[];
+extern const u8 gControlsGuide_Text_Intro[];
+extern const u8 gControlsGuide_Text_DPad[];
+extern const u8 gControlsGuide_Text_AButton[];
+extern const u8 gControlsGuide_Text_BButton[];
+extern const u8 gControlsGuide_Text_StartButton[];
+extern const u8 gControlsGuide_Text_SelectButton[];
+extern const u8 gControlsGuide_Text_LRButtons[];
 extern const u8 gOakSpeech_Text_AskPlayerGender[];
+extern const u8 gPikachuIntro_Text_Page1[];
+extern const u8 gPikachuIntro_Text_Page2[];
+extern const u8 gPikachuIntro_Text_Page3[];
 extern const u8 gOakSpeech_Text_WelcomeToTheWorld[];
 extern const u8 gOakSpeech_Text_ThisWorld[];
 extern const u8 gOakSpeech_Text_IsInhabitedFarAndWide[];
@@ -1205,7 +1179,6 @@ extern const u8 Text_MonSentToBoxSomeonesBoxFull[];
 extern const u8 Text_MonSentToBoxBillsBoxFull[];
 
 extern const u8 EventScript_BagItemCanBeRegistered[];
-extern const u8 EventScript_SelectWithoutRegisteredLongItem[];
 
 // fldeff_cut
 extern const u8 EventScript_FldEffCut[];
@@ -1289,3 +1262,38 @@ extern const u8 TradeCenter_ConfirmLeaveRoom[];
 extern const u8 TradeCenter_TerminateLink[];
 
 #endif //GUARD_EVENT_SCRIPTS_H
+
+// Enhanced follower scripts and registered-item event declarations.
+// Follower Pokemon interaction scripts (data/scripts/follower.inc)
+extern const u8 EventScript_Follower[];
+extern const u8 EventScript_FollowerEnd[];
+extern const u8 EventScript_FollowerGeneric[];
+extern const u8 EventScript_FollowerLovesYou[];
+extern const u8 EventScript_FollowerIsShivering[];
+extern const u8 EventScript_FollowerNostalgia[];
+extern const u8 EventScript_FollowerHopping[];
+extern const u8 EventScript_FollowerJumpOnPlayer[];
+extern const u8 EventScript_FollowerCuddling[];
+extern const u8 EventScript_FollowerShiverCuddling[];
+extern const u8 EventScript_FollowerGetCloser[];
+extern const u8 EventScript_FollowerPokingPlayer[];
+extern const u8 EventScript_FollowerLookAround[];
+extern const u8 EventScript_FollowerLookAway[];
+extern const u8 EventScript_FollowerLookAwayBark[];
+extern const u8 EventScript_FollowerLookAwayPoke[];
+extern const u8 EventScript_FollowerPokeGround[];
+extern const u8 EventScript_FollowerStartled[];
+extern const u8 EventScript_FollowerFastHopping[];
+extern const u8 EventScript_FollowerDizzy[];
+extern const u8 EventScript_FollowerLookAroundScared[];
+extern const u8 EventScript_FollowerDance[];
+extern const u8 EventScript_FollowerFaceUp[];
+extern const u8 EventScript_FollowerFaceResult[];
+extern const u8 EnterPokeballMovement[];
+extern const u8 gText_FollowerLostInThought[];
+extern const u8 gText_FollowerDefault[];
+extern const u8 gText_WantsToFly[];
+// Movements between these two labels won't hide the follower (data/scripts/movement.inc)
+extern const u8 Common_Movement_FollowerSafeStart[];
+extern const u8 Common_Movement_FollowerSafeEnd[];
+extern const u8 EventScript_SelectWithoutRegisteredLongItem[];

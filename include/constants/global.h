@@ -29,6 +29,9 @@
 #ifdef ENGLISH
 #define GAME_LANGUAGE (LANGUAGE_ENGLISH)
 #endif
+#ifdef SPANISH
+#define GAME_LANGUAGE (LANGUAGE_SPANISH)
+#endif
 
 // capacities of various saveblock objects
 #define DAYCARE_MON_COUNT   2
@@ -36,8 +39,8 @@
 #define BAG_ITEMS_COUNT     42
 #define BAG_KEYITEMS_COUNT  30
 #define BAG_POKEBALLS_COUNT 13
-#define BAG_TMHM_COUNT      58
-#define BAG_BERRIES_COUNT   43
+#define BAG_TMHM_COUNT     58
+#define BAG_BERRIES_COUNT  43
 #define OBJECT_EVENTS_COUNT 16
 #define OBJECT_EVENT_TEMPLATES_COUNT 64
 #define MAIL_COUNT         (PARTY_SIZE + 10)
