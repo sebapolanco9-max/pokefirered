@@ -120,66 +120,56 @@ gNameChoice_Suzi::
     .string "SUZI$"
 
 gControlsGuide_Text_Intro::
-    .string "The various buttons will be explained in\n"
-    .string "the order of their importance.$"
-
+    .string "A continuación, te explicaremos los\n"
+    .string "controles según su importancia.$"
 gControlsGuide_Text_DPad::
-    .string "Moves the main character.\n"
-    .string "Also used to choose various data\n"
-    .string "headings.$"
-
+    .string "Mueve al personaje principal.\n"
+    .string "También sirve para elegir distintas\n"
+    .string "opciones.$"
 gControlsGuide_Text_AButton::
-    .string "Used to confirm a choice, check\n"
-    .string "things, chat, and scroll text.$"
-
+    .string "Sirve para confirmar elecciones,\n"
+    .string "examinar cosas, hablar y avanzar\n"
+    .string "por los textos.$"
 gControlsGuide_Text_BButton::
-    .string "Used to exit, cancel a choice,\n"
-    .string "and cancel a mode.$"
-
+    .string "Sirve para salir, cancelar una\n"
+    .string "elección o abandonar un modo.$"
 gControlsGuide_Text_StartButton::
-    .string "Press this button to open the\n"
-    .string "MENU.$"
-
+    .string "Pulsa este botón para abrir el\n"
+    .string "MENÚ.$"
 gControlsGuide_Text_SelectButton::
-    .string "Used to shift items and to use\n"
-    .string "a registered item.$"
-
+    .string "Sirve para cambiar objetos de lugar\n"
+    .string "y usar el objeto registrado.$"
 gControlsGuide_Text_LRButtons::
-    .string "If you need help playing the\n"
-    .string "game, or on how to do things,\n"
-    .string "press the L or R Button.$"
-
+    .string "Si necesitas ayuda para jugar o\n"
+    .string "para saber cómo hacer algo, pulsa\n"
+    .string "L o R.$"
 gOakSpeech_Text_AskPlayerGender::
     .string "Dime, ¿eres un chico?\n"
     .string "¿O eres una chica?$"
 gPikachuIntro_Text_Page1::
-    .string "In the world which you are about to\n"
-    .string "enter, you will embark on a grand\n"
-    .string "adventure with you as the hero.\n"
+    .string "En el mundo al que estás a punto de\n"
+    .string "entrar, vivirás una gran aventura\n"
+    .string "en la que tú serás el protagonista.\n"
     .string "\n"
-    .string "Speak to people and check things\n"
-    .string "wherever you go, be it towns, roads,\n"
-    .string "or caves. Gather information and\n"
-    .string "hints from every source.$"
-
+    .string "Habla con la gente y examina todo\n"
+    .string "lo que encuentres, ya sean pueblos,\n"
+    .string "caminos o cuevas. Busca información\n"
+    .string "y pistas por todas partes.$"
 gPikachuIntro_Text_Page2::
-    .string "New paths will open to you by helping\n"
-    .string "people in need, overcoming challenges,\n"
-    .string "and solving mysteries.\n"
+    .string "Se abrirán nuevos caminos si ayudas\n"
+    .string "a quienes lo necesiten, superas retos\n"
+    .string "y resuelves misterios.\n"
     .string "\n"
-    .string "At times, you will be challenged by\n"
-    .string "others and attacked by wild creatures.\n"
-    .string "Be brave and keep pushing on.$"
-
+    .string "A veces tendrás que enfrentarte a\n"
+    .string "otras personas y a criaturas salvajes.\n"
+    .string "Sé valiente y sigue adelante.$"
 gPikachuIntro_Text_Page3::
-    .string "Through your adventure, we hope\n"
-    .string "that you will interact with all sorts\n"
-    .string "of people and achieve personal growth.\n"
-    .string "That is our biggest objective.\n"
+    .string "A lo largo de tu aventura, esperamos\n"
+    .string "que conozcas a muchas personas y\n"
+    .string "crezcas gracias a tus experiencias.\n"
+    .string "Ese es nuestro mayor deseo.\n"
     .string "\n"
-    .string "Press the A Button, and let your\n"
-    .string "adventure begin!$"
-
+    .string "¡Pulsa A y que comience tu aventura!$"
 gOakSpeech_Text_WelcomeToTheWorld::
     .string "¡Hola! ¡Encantado de conocerte!\n"
     .string "¡Bienvenido al mundo de POKéMON!\p"
