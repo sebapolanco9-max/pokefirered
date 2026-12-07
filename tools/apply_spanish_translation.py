@@ -357,3 +357,26 @@ endif #SPANISH
         print(f"UNTRANSLATED_MAP_LABEL {fallback_label}")
     print(f"Prepared {len(spanish_entries)} Spanish move names; kept {len(enhanced_entries) - len(spanish_entries)} Enhanced-only names in English.")
     print(f"Prepared Spanish names/descriptions for {len(target_items['items']) - unmatched} items; {unmatched} Enhanced-only items fall back to English.")
+
+    # Ensure every imported Spanish map file is actually referenced by the
+    # assembled event script, including maps located after the original
+    # ViridianForest-to-SevaultCanyon block (notably Pallet Town and Oak's Lab).
+    event_text = target_events_path.read_text(encoding="utf-8")
+    for relative in spanish_includes:
+        english_relative = relative.replace("text_es.inc", "text.inc")
+        event_text = event_text.replace(
+            f'"{english_relative}"',
+            f'"{relative}"',
+        )
+    target_events_path.write_text(event_text, encoding="utf-8")
+
+    # Explicitly retain the Spanish trainer battle announcement in the ROM.
+    battle_message_path = ROOT / "src/battle_message.c"
+    battle_message = battle_message_path.read_text(encoding="utf-8")
+    battle_message = re.sub(
+        r'static const u8 sText_Trainer1WantsToBattle\[\] = _\(".*?"\);',
+        'static const u8 sText_Trainer1WantsToBattle[] = _("¡RIVAL {B_TRAINER1_CLASS} {B_TRAINER1_NAME} quiere combatir!\\\\p");',
+        battle_message,
+        count=1,
+    )
+    battle_message_path.write_text(battle_message, encoding="utf-8")
