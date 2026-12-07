@@ -1,17 +1,22 @@
 gOtherText_NewName::
-    .string "NEW NAME$"
+    .string "NUEVO NOMBRE$"
+
 
 gNameChoice_Green::
-    .string "GREEN$"
+    .string "VERDE$"
+
 
 gNameChoice_Red::
-    .string "RED$"
+    .string "ROJO$"
+
 
 gNameChoice_Leaf::
-    .string "LEAF$"
+    .string "HOJA$"
+
 
 gNameChoice_Fire::
-    .string "FIRE$"
+    .string "FUEGO$"
+
 
 gNameChoice_Gary::
     .string "GARY$"
@@ -155,7 +160,9 @@ gControlsGuide_Text_LRButtons::
     .string "press the L or R Button.$"
 
 gOakSpeech_Text_AskPlayerGender::
-    .string "Now tell me. Are you a boy?\n"
+    .string "Dime, ¿eres un chico?\n"
+    .string "¿O eres una chica?$"
+
     .string "Or are you a girl?$"
 
 gPikachuIntro_Text_Page1::
@@ -187,7 +194,12 @@ gPikachuIntro_Text_Page3::
     .string "adventure begin!$"
 
 gOakSpeech_Text_WelcomeToTheWorld::
-    .string "Hello, there!\n"
+    .string "¡Hola! ¡Encantado de conocerte!\n"
+    .string "¡Bienvenido al mundo de POKéMON!\p"
+    .string "Me llamo OAK.\p"
+    .string "La gente me conoce cariñosamente\n"
+    .string "como el PROFESOR POKéMON.\p$"
+
     .string "Glad to meet you!\p"
     .string "Welcome to the world of POKéMON!\p"
     .string "My name is OAK.\p"
@@ -195,48 +207,72 @@ gOakSpeech_Text_WelcomeToTheWorld::
     .string "as the POKéMON PROFESSOR.\p$"
 
 gOakSpeech_Text_ThisWorld::
-    .string "This world…$"
+    .string "Este mundo…$"
+
 
 gOakSpeech_Text_IsInhabitedFarAndWide::
-    .string "…is inhabited far and wide by\n"
+    .string "…está habitado por criaturas\n"
+    .string "llamadas POKéMON.\p$"
+
     .string "creatures called POKéMON.\p$"
 
 gOakSpeech_Text_IStudyPokemon::
-    .string "For some people, POKéMON are pets.\n"
+    .string "Para algunas personas, los POKéMON\n"
+    .string "son mascotas. Otros los usan para\n"
+    .string "combatir. En cuanto a mí…\p"
+    .string "Estudio a los POKéMON como profesión.\p$"
+
     .string "Others use them for battling.\p"
     .string "As for myself…\p"
     .string "I study POKéMON as a profession.\p$"
 
 gOakSpeech_Text_TellMeALittleAboutYourself::
-    .string "But first, tell me a little about\n"
+    .string "Pero antes, háblame un poco de ti.\p$"
+
     .string "yourself.\p$"
 
 gOakSpeech_Text_YourNameWhatIsIt::
-    .string "Let's begin with your name.\n"
+    .string "Empecemos por tu nombre.\n"
+    .string "¿Cómo te llamas?\p$"
+
     .string "What is it?\p$"
 
 gOakSpeech_Text_SoYourNameIsPlayer::
-    .string "Right…\n"
+    .string "¡Así que te llamas {PLAYER}!$"
+
     .string "So your name is {PLAYER}.$"
 
 gOakSpeech_Text_WhatWasHisName::
-    .string "This is my grandson.\p"
+    .string "Este es mi nieto.\p"
+    .string "Ha sido tu rival desde que erais\n"
+    .string "pequeños.\p"
+    .string "Mmm… ¿Cómo se llamaba? $"
+
     .string "He's been your rival since you both\n"
     .string "were babies.\p"
     .string "…Erm, what was his name now?$"
 
 gOakSpeech_Text_YourRivalsNameWhatWasIt::
-    .string "Your rival's name, what was it now?$"
+    .string "¿Cómo se llama tu rival? $"
+
 
 gOakSpeech_Text_ConfirmRivalName::
-    .string "…Er, was it {RIVAL}?$"
+    .string "¿Se llamaba {RIVAL}?$"
+
 
 gOakSpeech_Text_RememberRivalsName::
-    .string "That's right! I remember now!\n"
+    .string "¡Eso es! ¡Ya me acuerdo!\n"
+    .string "¡Se llama {RIVAL}!\p$"
+
     .string "His name is {RIVAL}!\p$"
 
 gOakSpeech_Text_LetsGo::
-    .string "{PLAYER}!\p"
+    .string "¡{PLAYER}!\p"
+    .string "¡Tu propia leyenda POKéMON está\n"
+    .string "a punto de comenzar!\p"
+    .string "¡Te esperan aventuras y sueños\n"
+    .string "en el mundo de los POKéMON! ¡Vamos!$"
+
     .string "Your very own POKéMON legend is\n"
     .string "about to unfold!\p"
     .string "A world of dreams and adventures\n"
