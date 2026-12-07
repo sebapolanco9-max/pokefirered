@@ -288,10 +288,10 @@ static const struct WindowTemplate sIntro_WindowTemplates[NUM_INTRO_WINDOWS + 1]
     [WIN_INTRO_TEXTBOX] =
     {
         .bg = 0,
-        .tilemapLeft = 1,
-        .tilemapTop = 4,
-        .width = 28,
-        .height = 15,
+        .tilemapLeft = 2,
+        .tilemapTop = 15,
+        .width = 26,
+        .height = 4,
         .paletteNum = 15,
         .baseBlock = 1
     },
