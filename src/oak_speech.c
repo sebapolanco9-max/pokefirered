@@ -1106,6 +1106,10 @@ static void Task_OakSpeech_Init(u8 taskId)
     }
     else
     {
+        tTextboxWindowId = AddWindow(&sIntro_WindowTemplates[WIN_INTRO_TEXTBOX]);
+        PutWindowTilemap(tTextboxWindowId);
+        FillWindowPixelBuffer(tTextboxWindowId, PIXEL_FILL(0));
+        CopyWindowToVram(tTextboxWindowId, COPYWIN_FULL);
         sOakSpeechResources->oakSpeechBackgroundTiles = MallocAndDecompress(sOakSpeech_Background_Tiles, &size);
         LoadBgTiles(1, sOakSpeechResources->oakSpeechBackgroundTiles, size, 0);
         CopyToBgTilemapBuffer(1, sOakSpeech_Background_Tilemap, 0, 0);
