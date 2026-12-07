@@ -253,7 +253,6 @@ endif #SPANISH
         print(f"UNTRANSLATED_MAP_LABEL {fallback_label}")
     print(f"Prepared {len(spanish_entries)} Spanish move names; kept {len(enhanced_entries) - len(spanish_entries)} Enhanced-only names in English.")
     print(f"Prepared Spanish names/descriptions for {len(target_items['items']) - unmatched} items; {unmatched} Enhanced-only items fall back to English.")
- ,\n        "VermilionCity_House1_Text_LikeYourStyleTakeThis": '    .string "¡Estupendo! Tienes buen estilo.\\n"\n    .string "Creo que nos llevaremos bien.\\p"\n    .string "¡Toma esto y sal a pescar, joven amigo!$"',
         "VermilionCity_House1_Text_ReceivedGoodRod": '    .string "¡{PLAYER} ha recibido una SUPERCAÑA\\n"\n    .string "del hermano del MAESTRO PESCADOR!$"',
         "VermilionCity_House1_Text_GoodRodCanCatchBetterMons": '    .string "¡La pesca es una forma de vida!\\n"\n    .string "Es como la más bella de las poesías.\\p"\n    .string "Con una CAÑA VIEJA solo puedes pescar\\n"\n    .string "MAGIKARP, ¿verdad?\\p"\n    .string "Pero con una SUPERCAÑA puedes\\n"\n    .string "pescar POKéMON mucho mejores.$"',
         "VermilionCity_House1_Text_OhThatsDisappointing": '    .string "Oh…\\n"\n    .string "Qué decepción…$"',
